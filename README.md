@@ -29,7 +29,7 @@ docs/plans/<计划ID>.md           原始资料归档，不参与构建发布
 
 1. 选一个唯一且稳定的计划 ID，例如 `dali-2027`。
 2. 复制 `plans/wailingding-2026/` 为 `plans/dali-2027/`，修改页面正文、标题、描述和 `<body data-plan-id="dali-2027">`，保留 `/src/pages/plan.js` 入口。页面区块可按需增删，公共交互会跳过不存在的组件。
-3. 将图片放到 `public/assets/plans/dali-2027/`，HTML 中用 `%BASE_URL%assets/plans/dali-2027/图片名.jpg` 引用；返回首页使用 `%BASE_URL%`，不要写死仓库路径。
+3. 将图片放到 `public/assets/plans/dali-2027/`，HTML 中用 `/assets/plans/dali-2027/图片名.jpg` 引用；返回首页使用 `%BASE_URL%`，不要写死仓库路径。
 4. 在 `src/data/plans.js` 的 `plans` 数组中添加一项，填写 `id`、`title`、`subtitle`、`dates`、`duration`、`people`、`description`、`tags`。首页会自动生成卡片，构建会自动包含 `plans/<计划ID>/index.html`，无需修改 Vite 配置。
 5. 执行 `npm run build`，再用 `npm run preview` 检查首页、计划直链、图片及交互。
 
