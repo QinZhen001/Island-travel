@@ -13,8 +13,8 @@
 <details>
 <summary>订单截图（去程 / 回程）</summary>
 
-<img src="assets/船票-去程.jpg" alt="去程订单" width="260">
-<img src="assets/船票-回程.jpg" alt="回程订单" width="260">
+<img src="../../public/assets/plans/wailingding-2026/船票-去程.jpg" alt="去程订单" width="260">
+<img src="../../public/assets/plans/wailingding-2026/船票-回程.jpg" alt="回程订单" width="260">
 
 </details>
 
@@ -33,7 +33,7 @@
 <details>
 <summary>订单截图（住宿）</summary>
 
-<img src="assets/住宿订单.jpg" alt="酒店订单" width="260">
+<img src="../../public/assets/plans/wailingding-2026/住宿订单.jpg" alt="酒店订单" width="260">
 
 </details>
 
@@ -70,7 +70,7 @@
 
 观光车为环线：**游客中心 → 北帝庙 → 山顶 → 听涛驿站 → 矿石湖 → 游客中心**。
 
-<img src="assets/other/登山-观光车线路图.jpg" alt="观光车行车线路图" width="320">
+<img src="../../public/assets/plans/wailingding-2026/other/登山-观光车线路图.jpg" alt="观光车行车线路图" width="320">
 
 1. **山顶下车后先去观日亭**，俯瞰全岛和伶仃洋；旁边就是石景公园，怪石嶙峋，走两分钟到伶仃峰最高点，出片率很高。
 2. **徒步下山（推荐徒步版 也可以一半徒步一半观光车）**：从山顶沿大马路往下走，下坡为主，途经听涛驿站、最美公路，边走边拍约 1.5 小时到矿石湖（旧采石场积水形成的翠绿色湖泊）。不想走可在山顶站原路坐车，依次停靠加油石 → 听涛驿站 → 最美公路 → 矿石湖，看到想拍的站就下。
@@ -86,9 +86,9 @@
 <summary>登山路线攻略截图</summary>
 
 
-<img src="assets/other/登山-推荐路线.jpg" alt="推荐路线：坐车先上山" width="260">
-<img src="assets/other/登山-沿途风景.jpg" alt="沿途风景看点" width="260">
-<img src="assets/other/登山-徒步小贴士.jpg" alt="徒步小贴士" width="260">
+<img src="../../public/assets/plans/wailingding-2026/other/登山-推荐路线.jpg" alt="推荐路线：坐车先上山" width="260">
+<img src="../../public/assets/plans/wailingding-2026/other/登山-沿途风景.jpg" alt="沿途风景看点" width="260">
+<img src="../../public/assets/plans/wailingding-2026/other/登山-徒步小贴士.jpg" alt="徒步小贴士" width="260">
 
 </details>
 
@@ -123,7 +123,7 @@
 <details>
 <summary>海鲜市场与特色介绍截图</summary>
 
-<img src="assets/meishi/美食-海鲜市场与特色介绍.jpg" alt="海鲜市场位置与伶仃三宝" width="260">
+<img src="../../public/assets/plans/wailingding-2026/meishi/美食-海鲜市场与特色介绍.jpg" alt="海鲜市场位置与伶仃三宝" width="260">
 
 </details>
 
@@ -145,7 +145,7 @@
 <details>
 <summary>价格参考截图</summary>
 
-<img src="assets/meishi/美食-价格参考与加工费.jpg" alt="海鲜价格参考与砍价技巧" width="260">
+<img src="../../public/assets/plans/wailingding-2026/meishi/美食-价格参考与加工费.jpg" alt="海鲜价格参考与砍价技巧" width="260">
 
 </details>
 
@@ -164,9 +164,9 @@
 <details>
 <summary>加工店推荐截图</summary>
 
-<img src="assets/jaigong/美食-加工店推荐.jpg" alt="岛上加工店推荐：荣兴、海计划、金源、龙华、香满园" width="260">
-<img src="assets/jaigong/美食-海计划餐厅评价.jpg" alt="海计划餐厅：可来料加工，二楼有位置" width="260">
-<img src="assets/jaigong/美食-荣兴饭店位置.jpg" alt="荣兴饭店位置指引" width="260">
+<img src="../../public/assets/plans/wailingding-2026/jaigong/美食-加工店推荐.jpg" alt="岛上加工店推荐：荣兴、海计划、金源、龙华、香满园" width="260">
+<img src="../../public/assets/plans/wailingding-2026/jaigong/美食-海计划餐厅评价.jpg" alt="海计划餐厅：可来料加工，二楼有位置" width="260">
+<img src="../../public/assets/plans/wailingding-2026/jaigong/美食-荣兴饭店位置.jpg" alt="荣兴饭店位置指引" width="260">
 
 </details>
 
@@ -189,7 +189,7 @@
 <details>
 <summary>避坑指南截图</summary>
 
-<img src="assets/meishi/美食-避坑指南与小结.jpg" alt="买海鲜避坑指南与小结" width="260">
+<img src="../../public/assets/plans/wailingding-2026/meishi/美食-避坑指南与小结.jpg" alt="买海鲜避坑指南与小结" width="260">
 
 </details>
 

@@ -1,0 +1,405 @@
+/* ---------- 阅读进度条 ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  background: transparent;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  /* 用 transform 而不是 width：不触发布局/重绘，滚动不掉帧 */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--sun), var(--coral), var(--sea));
+  border-radius: 0 3px 3px 0;
+  will-change: transform;
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.hero {
+  position: relative;
+  min-height: 74svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(170deg, #ffe9d9 0%, #ffd4cb 42%, #f6c9d2 62%, #cddfe9 100%);
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(38px);
+  opacity: 0.75;
+}
+.blob-1 {
+  width: 260px;
+  height: 260px;
+  background: #ffd9a8;
+  top: 8%;
+  left: -60px;
+}
+.blob-2 {
+  width: 220px;
+  height: 220px;
+  background: #ffb9c6;
+  top: 22%;
+  right: -70px;
+}
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: #bcd9e6;
+  bottom: -90px;
+  left: 30%;
+}
+
+.sun {
+  position: absolute;
+  top: 12%;
+  right: 16%;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff3d4, #ffbe7d 55%, rgba(255, 176, 103, 0) 72%);
+  box-shadow: 0 0 60px 22px rgba(255, 176, 103, 0.35);
+  animation: glow 6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.gull {
+  position: absolute;
+  width: 34px;
+  color: rgba(120, 105, 100, 0.45);
+}
+.gull svg { width: 100%; display: block; }
+.gull-1 { top: 20%; left: 12%; animation: fly1 14s ease-in-out infinite; }
+.gull-2 { top: 15%; left: 26%; width: 24px; animation: fly2 17s ease-in-out infinite; }
+@keyframes fly1 {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(36px, -14px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes fly2 {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(26px, 12px); }
+  100% { transform: translate(0, 0); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 64px 24px 96px;
+}
+
+.hero-kicker {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.32em;
+  color: rgba(107, 86, 83, 0.7);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(38px, 12vw, 60px);
+  letter-spacing: 0.06em;
+  color: #4a3b3b;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.hero-sub {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: rgba(75, 58, 56, 0.72);
+  letter-spacing: 0.06em;
+}
+
+.hero-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 0;
+  margin: 26px 0 0;
+}
+.hero-chips li {
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #6b5653;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-s);
+}
+
+.hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 92px;
+  z-index: 3;
+}
+
+/* ==========================================================
+   顶部导航
+   ========================================================== */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 248, 242, 0.82);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.topnav.is-stuck {
+  border-bottom-color: var(--line);
+  box-shadow: 0 6px 18px rgba(199, 133, 118, 0.08);
+}
+.topnav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* 横向滚到尽头时不要把滚动传给页面（滚动链） */
+  overscroll-behavior-x: contain;
+}
+.topnav-inner::-webkit-scrollbar { display: none; }
+.topnav a {
+  flex: 0 0 auto;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: 0.25s;
+  white-space: nowrap;
+}
+.topnav a.is-active {
+  color: #fff;
+  background: linear-gradient(120deg, var(--coral), var(--sun));
+  box-shadow: 0 4px 12px rgba(242, 135, 122, 0.35);
+}
+
+/* ==========================================================
+   通用容器 / 区块
+   ========================================================== */
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  padding-top: 38px;
+}
+
+.sec-head {
+  margin: 0 0 18px;
+  padding-left: 2px;
+}
+.sec-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--coral);
+  opacity: 0.85;
+}
+.sec-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 25px;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.card {
+  /* 去掉 backdrop-filter：几十个卡片逐帧做背景模糊是滚动卡顿的主要原因，
+     背景本就接近不透明，改用略高的不透明度即可 */
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--r-l);
+  box-shadow: var(--shadow-m);
+  padding: 20px 18px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+.tip-line {
+  margin: -6px 0 14px;
+  font-size: 13.5px;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(242, 135, 122, 0.1);
+  color: var(--coral-deep);
+}
+
+/* ---------- 引言 ---------- */
+.quote {
+  margin: 22px 0 6px;
+  padding: 18px 20px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--ink-2);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.8), rgba(255, 241, 232, 0.7));
+  border-left: 3px solid var(--peach);
+  border-radius: 4px var(--r-m) var(--r-m) 4px;
+  box-shadow: var(--shadow-s);
+}
+
+/* ==========================================================
+   图片 / 折叠
+   ========================================================== */
+.shots {
+  margin-top: 14px;
+  border-radius: var(--r-m);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed var(--line);
+  overflow: hidden;
+}
+.shots summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shots summary::after {
+  content: "＋";
+  color: var(--coral);
+  font-size: 15px;
+  transition: transform 0.25s;
+}
+.shots[open] summary::after {
+  content: "－";
+}
+.shots summary::-webkit-details-marker { display: none; }
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.shot-grid img {
+  width: 100%;
+  border-radius: var(--r-s);
+  box-shadow: var(--shadow-s);
+  cursor: zoom-in;
+  background: var(--mist);
+}
+.shot.single {
+  margin: 10px 0 0;
+}
+.shot.single img {
+  width: 100%;
+  border-radius: var(--r-s);
+  cursor: zoom-in;
+  box-shadow: var(--shadow-s);
+}
+
+.foot {
+  text-align: center;
+  padding: 26px 16px calc(34px + env(safe-area-inset-bottom));
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.foot p { margin: 0; }
+.foot-sub { margin-top: 4px !important; opacity: 0.8; }
+
+/* ==========================================================
+   图片查看器
+   ========================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(60, 44, 42, 0.82);
+  backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+  animation: fadeIn 0.22s ease both;
+}
+.lightbox[hidden] { display: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.lightbox img {
+  max-width: 100%;
+  max-height: 84svh;
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow-l);
+}
+.lb-close {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  color: #5b4644;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+/* ==========================================================
+   滚动出现动画
+   ========================================================== */
+/* 用 .js 收口：没有 JS（或被禁用）时内容照常显示，不会整页空白 */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+

@@ -1,0 +1,26 @@
+/* ==========================================================
+   平板 / 桌面
+   ========================================================== */
+@media (min-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 24px; }
+  .section { padding-top: 52px; }
+  .day-cards { grid-template-columns: repeat(3, 1fr); }
+  .wx-grid { grid-template-columns: repeat(3, 1fr); }
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .shot-grid { grid-template-columns: repeat(3, 1fr); }
+  .card { padding: 24px 22px; }
+  .hero-wave { height: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* 选择器权重需覆盖 .js .reveal，否则减弱动效时不生效 */
+  .js .reveal,
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sun, .gull { animation: none; }
+}

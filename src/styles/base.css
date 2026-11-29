@@ -1,0 +1,92 @@
+/* ==========================================================
+   外伶仃岛 · 三天两夜 —— 温馨浪漫海岛风
+   ========================================================== */
+
+:root {
+  --cream: #fff8f2;
+  --paper: #ffffff;
+  --mist: #fff1e8;
+
+  --blush: #ffe1d6;
+  --peach: #ffc7b2;
+  --coral: #f2877a;
+  --coral-deep: #e0685a;
+  --sun: #ffb067;
+  --sun-soft: #ffd9a8;
+
+  --sea: #6fa3b8;
+  --sea-soft: #cfe4ec;
+  --dusk: #8fa5c6;
+
+  --ink: #4b3a38;
+  --ink-2: #6b5653;
+  --muted: #917c78;
+
+  --line: rgba(242, 135, 122, 0.18);
+  --shadow-s: 0 4px 14px rgba(199, 133, 118, 0.1);
+  --shadow-m: 0 10px 30px rgba(199, 133, 118, 0.13);
+  --shadow-l: 0 18px 44px rgba(199, 133, 118, 0.18);
+
+  --r-s: 14px;
+  --r-m: 20px;
+  --r-l: 26px;
+
+  --maxw: 720px;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  --nav-h: 52px;
+  scroll-behavior: smooth;
+  /* 用变量而不是写死 68px：导航高度变化时锚点不会留白过多或被挡住 */
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  scrollbar-gutter: stable;
+  /* 只能加在 html 上。加在 body 上会让 body 变成滚动容器，导致 sticky 导航失效 */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 打开图片查看器时锁滚动：body 固定定位 + 记住偏移，比 overflow:hidden 在 iOS 上可靠 */
+html.is-locked { overflow: hidden; }
+html.is-locked body {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--cream);
+  /* 不用 background-attachment: fixed —— 移动端滚动时每帧重绘整屏渐变，严重掉帧 */
+  background-image: radial-gradient(120% 60% at 50% -10%, #ffe6db 0%, rgba(255, 230, 219, 0) 60%),
+    radial-gradient(80% 40% at 100% 30%, rgba(207, 228, 236, 0.5) 0%, rgba(207, 228, 236, 0) 70%),
+    radial-gradient(70% 40% at 0% 60%, rgba(255, 217, 168, 0.35) 0%, rgba(255, 217, 168, 0) 70%);
+  background-repeat: no-repeat;
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--coral-deep);
+  text-decoration: none;
+}
+
+strong {
+  color: var(--coral-deep);
+  font-weight: 600;
+}
+
