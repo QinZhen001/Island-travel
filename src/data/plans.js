@@ -6,7 +6,7 @@ export const plans = [
     dates: '2026.12.05 — 12.07',
     duration: '3 天 2 夜',
     people: '2 人',
-    description: '周六逛海洋王国、等烟花，周日早上看鲸鲨，晚上取行李换酒店，周一 12:00 乘船回蛇口。',
+    description: '周六逛海洋王国、等烟花，周日白天玩海洋王国，晚上入住林溪山舍，周一 12:00 乘船回蛇口。',
     tags: ['海洋王国', '烟花', '鲸鲨馆'],
     art: { theme: 'ocean-park', label: '横琴烟花 · 鲸鲨奇遇' },
   },
